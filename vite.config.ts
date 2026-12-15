@@ -15,13 +15,13 @@ import { createWidgetSandbox } from './src/lib/widget-sandbox/vite.ts';
 import packageJson from './package.json' with { type: 'json' };
 
 const DIR_NAME = dirname(fileURLToPath(import.meta.url));
-const PRODUCTION_URL = 'https://web.telegram.org/a';
+const LOCAL_DEV_URL = 'http://localhost:1234';
 
 const { version: APP_VERSION } = packageJson;
 const BUNDLE_STATS_OUT_DIR = 'bundle-stats';
 const DEFAULT_BUNDLE_STATS_BASELINE_FILE = 'baseline.json';
 const BUNDLE_STATS_VISUALIZER_FILE = 'visualizer.html';
-const WORKER_BUNDLE_COLLECTOR_PLUGIN_NAME = 'telegram:collect-worker-report-bundle';
+const WORKER_BUNDLE_COLLECTOR_PLUGIN_NAME = 'vatan:collect-worker-report-bundle';
 const BUNDLE_REPORT_PLUGIN_SUFFIX = ':with-workers';
 const DEV_SERVER_WATCH_IGNORES = [
   '**/.cache/**',
@@ -80,12 +80,18 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     HTTPS_KEY_PATH: httpsKeyPath = '',
   } = env;
   const appEnv = env.APP_ENV || (mode === 'development' ? 'development' : 'production');
-  const defaultAppTitle = `Telegram${appEnv !== 'production' ? ' Beta' : ''}`;
-  const baseUrl = env.BASE_URL || PRODUCTION_URL;
+  const defaultAppTitle = `Vatan${appEnv !== 'production' ? ' Beta' : ''}`;
+  const baseUrl = env.BASE_URL || (appEnv === 'production' ? '' : LOCAL_DEV_URL);
+  if (!baseUrl) {
+    throw new Error('Missing required BASE_URL. Set it to the public Vatan URL before a production build.');
+  }
   const appTitle = env.APP_TITLE || defaultAppTitle;
   const isProductionApp = appEnv === 'production';
   const appleIcon = isProductionApp ? 'apple-touch-icon' : 'apple-touch-icon-dev';
   const publicUrl = new URL(baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
+  if (appEnv === 'production' && ['localhost', '127.0.0.1'].includes(publicUrl.hostname)) {
+    throw new Error('BASE_URL must be the public Vatan URL for a production build, not localhost.');
+  }
   const socialImageUrl = new URL(isProductionApp ? 'icon-512x512.png' : 'icon-dev-512x512.png', publicUrl).href;
   const widgetSandbox = await createWidgetSandbox();
   const csp = buildCsp(appEnv);
@@ -186,7 +192,7 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
 
   setViteEnv({
     TG_APP_ENV: appEnv,
-    TG_APP_NAME: env.APP_NAME || '',
+    TG_APP_NAME: env.APP_NAME || 'Vatan',
     TG_APP_TITLE: appTitle,
     TG_PUBLIC_URL: baseUrl,
     TG_CSP: csp,

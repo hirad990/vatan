@@ -1,10 +1,10 @@
  [package]
-name = "telegram_air"
-version = "2.12.4"
-description = "Telegram Air"
+name = "vatan_messaging"
+version = "0.1.0"
+description = "Vatan Messaging"
 authors = ["Alexander Zinchuk"]
 license = "GPLv3"
-repository = "https://github.com/Ajaxy/telegram-tt"
+repository = "https://github.com/hirad990/vatan"
 edition = "2024"
 rust-version = "1.97"
 

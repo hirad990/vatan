@@ -9,12 +9,15 @@
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1234",
     "frontendDist": "http://localhost:1234",
-    "removeUnusedCommands": true
+    "removeUnusedCommands": true,
+    "beforeBuildCommand": "npm run icons:vatan"
   },
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["tg"]
+        "schemes": [
+          "tg"
+        ]
       }
     }
   },
@@ -22,7 +25,7 @@
     "active": true,
     "createUpdaterArtifacts": false,
     "category": "SocialNetworking",
-    "copyright": "Telegram Air",
+    "copyright": "Copyright © 2026 Vatan contributors",
     "externalBin": [],
     "icon": [
       "icons/32x32.png",
@@ -31,7 +34,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "longDescription": "",
+    "longDescription": "Vatan is an unofficial Telegram-based messaging client for desktop.",
     "macOS": {
       "entitlements": "entitlements.mac.plist",
       "exceptionDomain": "",
@@ -40,7 +43,7 @@
       "signingIdentity": null
     },
     "resources": [],
-    "shortDescription": "",
+    "shortDescription": "Vatan Messaging",
     "targets": [
       "app",
       "nsis",
@@ -53,6 +56,6 @@
       }
     }
   },
-  "identifier": "org.telegram.TelegramAirBeta",
-  "productName": "Telegram Air"
+  "identifier": "com.hirad990.vatan",
+  "productName": "Vatan"
 }

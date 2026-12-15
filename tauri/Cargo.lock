@@ -5340,8 +5340,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "telegram_air"
-version = "2.12.4"
+name = "vatan_messaging"
+version = "0.1.0"
 dependencies = [
  "ab_glyph",
  "cocoa",

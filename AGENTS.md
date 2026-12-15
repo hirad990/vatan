@@ -1,6 +1,6 @@
 # Project instructions
 
-Telegram web app using TypeScript and Teact, a custom React-like UI library. Code, comments, docs, commit messages, and PR titles follow @CODESTYLE.md. The rules below cover the workflow and project-specific subsystems.
+Vatan is an unofficial Telegram-based messaging client using TypeScript and Teact, a custom React-like UI library. Code, comments, docs, commit messages, and PR titles follow @CODESTYLE.md. The rules below cover the workflow and project-specific subsystems.
 
 ## Scope and workflow
 
