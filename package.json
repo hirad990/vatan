@@ -1,7 +1,7 @@
 {
-  "name": "telegram-t",
-  "version": "13.0.6",
-  "description": "",
+  "name": "vatan-messaging",
+  "version": "0.1.0",
+  "description": "Vatan Messaging — an unofficial Telegram client",
   "author": "Alexander Zinchuk (alexander@zinchuk.com)",
   "license": "GPL-3.0-or-later",
   "type": "module",
@@ -35,7 +35,12 @@
     "postinstall": "node -e \"require('fs').rmSync('.cache', { recursive: true, force: true })\"",
     "postversion": "echo $(node -p \"require('./package.json').version\") > public/version.txt && git commit --amend --no-verify --no-edit public/version.txt",
     "session:create": "tsx ./dev/createSession.ts",
-    "session:copy": "tsx ./dev/createSession.ts --copy"
+    "session:copy": "tsx ./dev/createSession.ts --copy",
+    "icons:vatan": "node ./dev/generateVatanIcons.mjs",
+    "predev": "npm run icons:vatan",
+    "prebuild:dev": "npm run icons:vatan",
+    "prebuild:production": "npm run icons:vatan",
+    "pretauri:build": "npm run icons:vatan"
   },
   "engines": {
     "node": "^24.15 || ^26",
